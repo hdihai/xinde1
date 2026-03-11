@@ -1,0 +1,628 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>丰丰小宝应援网站</title>
+  <style>
+    :root {
+      --bg1: #fffaf6;
+      --bg2: #ffe9de;
+      --bg3: #ffd9d2;
+      --card: rgba(255, 251, 248, 0.8);
+      --line: rgba(111, 55, 66, 0.12);
+      --ink: #28161b;
+      --soft: #6c4750;
+      --rose: #ff7099;
+      --coral: #ff916e;
+      --berry: #cb4a77;
+      --shadow: 0 24px 64px rgba(106, 43, 59, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(255,255,255,0.9), transparent 24%),
+        radial-gradient(circle at 88% 10%, rgba(255,112,153,0.18), transparent 28%),
+        linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 46%, var(--bg3) 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(12px);
+    }
+
+    body::before {
+      width: 18rem;
+      height: 18rem;
+      right: -5rem;
+      top: -4rem;
+      background: rgba(255,112,153,0.15);
+    }
+
+    body::after {
+      width: 16rem;
+      height: 16rem;
+      left: -4rem;
+      bottom: -5rem;
+      background: rgba(255,145,110,0.14);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 54px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a,
+    .chip {
+      text-decoration: none;
+      color: var(--soft);
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.68);
+      font-size: 14px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 30px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.74);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 22px 0 16px;
+      font-size: clamp(50px, 8vw, 98px);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+    }
+
+    .shine {
+      background: linear-gradient(135deg, var(--coral), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .slogan {
+      display: inline-flex;
+      width: fit-content;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255,112,153,0.1);
+      color: var(--berry);
+      font-weight: 700;
+    }
+
+    .actions,
+    .music-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      align-items: center;
+    }
+
+    .button,
+    .music-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 156px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease;
+    }
+
+    .button.primary,
+    .music-toggle {
+      color: #fff;
+      background: linear-gradient(135deg, var(--coral), var(--rose));
+      box-shadow: 0 16px 36px rgba(255,112,153,0.24);
+    }
+
+    .button.secondary {
+      color: var(--soft);
+      background: rgba(255,255,255,0.8);
+      border: 1px solid var(--line);
+    }
+
+    .button:hover,
+    .music-toggle:hover { transform: translateY(-2px); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.66);
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 24px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 720px;
+      background: #f7d9d5;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: auto 20px 20px 20px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(255,112,153,0.72), rgba(255,145,110,0.72));
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-overlay strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .stack,
+    .gallery-grid,
+    .messages-wrap {
+      display: grid;
+      gap: 24px;
+    }
+
+    .stack {
+      margin-top: 28px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .panel,
+    .quote,
+    .music-card,
+    .gallery,
+    .messages { padding: 28px; }
+
+    h3 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+
+    p,
+    li {
+      line-height: 1.85;
+      color: rgba(40,22,27,0.78);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .quote p:first-child {
+      margin-top: 0;
+      font-size: 22px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .subtle { color: rgba(40,22,27,0.62); }
+
+    .gallery { margin-top: 28px; }
+
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 18px;
+      gap: 16px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 320px;
+      background: #f0d9d4;
+      box-shadow: 0 18px 40px rgba(106,43,59,0.12);
+    }
+
+    .photo-card.wide { min-height: 250px; }
+    .photo-card.tall { min-height: 440px; }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(40,22,27,0.34));
+      pointer-events: none;
+    }
+
+    .caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .caption strong,
+    .message-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .messages { margin-top: 28px; }
+
+    .messages-wrap {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 18px;
+      gap: 14px;
+    }
+
+    .message-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+    }
+
+    .message-form {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 12px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.84);
+      font: inherit;
+      color: var(--ink);
+      resize: vertical;
+      min-height: 56px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(40,22,27,0.62);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: rise 720ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 120ms; }
+    .delay-2 { animation-delay: 220ms; }
+    .delay-3 { animation-delay: 320ms; }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .stack,
+      .messages-wrap,
+      .message-form,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .panel,
+      .quote,
+      .music-card,
+      .gallery,
+      .messages { padding: 24px; }
+
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .hero-visual { min-height: 560px; }
+      .photo-card.tall,
+      .photo-card.wide,
+      .photo-card { min-height: 340px; }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 20px, 1220px);
+        padding-top: 12px;
+      }
+
+      .topbar {
+        border-radius: 24px;
+        padding: 14px;
+      }
+
+      nav,
+      .actions,
+      .music-row { flex-direction: column; }
+
+      nav a,
+      .button,
+      .music-toggle,
+      .chip { width: 100%; }
+
+      h1 { font-size: 54px; }
+      p,
+      li { font-size: 15px; }
+      .quote p:first-child { font-size: 18px; }
+      .stats { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar reveal">
+      <div class="brand">丰丰小宝 Fan Support</div>
+      <nav>
+        <a href="#story">心动理由</a>
+        <a href="#gallery">相册</a>
+        <a href="#messages">留言区</a>
+        <a href="#music">应援 BGM</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <article class="card hero-copy reveal delay-1">
+        <div>
+          <div class="badge">丰丰小宝限定相册已上线</div>
+          <h1>把偏爱送给<br><span class="shine">丰丰小宝</span></h1>
+          <div class="slogan">看到这些照片的时候，会觉得“喜欢”这件事真的很有画面。</div>
+          <div class="actions">
+            <a class="button primary" href="#gallery">看完整相册</a>
+            <a class="button secondary" href="#messages">留下留言</a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>10 张</strong>珍藏照片</div>
+          <div class="stat"><strong>100%</strong>偏爱浓度</div>
+          <div class="stat"><strong>24/7</strong>心动在线</div>
+          <div class="stat"><strong>无限续航</strong>应援热情</div>
+        </div>
+      </article>
+
+      <article class="card hero-visual reveal delay-2">
+        <img src="./3.jpg" alt="丰丰小宝主视觉照片">
+        <div class="hero-overlay">
+          <strong>主视觉海报</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="stack" id="story">
+      <article class="card panel reveal delay-1">
+        <h3>喜欢的理由</h3>
+        <p>
+          喜欢很多时候不用解释得太复杂，看见照片会停下来、看见笑容会记很久，这就已经足够。丰丰小宝的存在感很自然，也很适合被认真珍藏。
+        </p>
+        <ul>
+          <li>镜头里外都很有亲近感</li>
+          <li>日常瞬间也很容易让人心动</li>
+          <li>越看越觉得值得反复偏爱</li>
+        </ul>
+      </article>
+
+      <article class="card quote reveal delay-2">
+        <h3>今日告白</h3>
+        <p>“如果心动能被排成相册，那这一页的每一张图，都是喜欢丰丰小宝的证据。”</p>
+      </article>
+    </section>
+
+    <section class="card gallery reveal" id="gallery">
+      <h3>丰丰小宝相册</h3>
+      <div class="gallery-grid">
+        <article class="photo-card tall"><img src="./1.jpg" alt="丰丰小宝照片1"><div class="caption"><strong>01 锁屏级心动</strong><div>第一眼就适合被收藏起来。</div></div></article>
+        <article class="photo-card"><img src="./2.jpg" alt="丰丰小宝照片2"><div class="caption"><strong>02 同框瞬间</strong><div>很生活化，也很珍贵。</div></div></article>
+        <article class="photo-card"><img src="./3.jpg" alt="丰丰小宝照片3"><div class="caption"><strong>03 春日主角</strong><div>氛围和人都刚刚好。</div></div></article>
+        <article class="photo-card wide"><img src="./4.jpg" alt="丰丰小宝照片4"><div class="caption"><strong>04 另一个角度</strong><div>同一份喜欢，在不同瞬间继续升温。</div></div></article>
+        <article class="photo-card"><img src="./7.jpg" alt="丰丰小宝照片7"><div class="caption"><strong>05 日常闪光</strong><div>不需要刻意，也很有记忆点。</div></div></article>
+        <article class="photo-card"><img src="./8.jpg" alt="丰丰小宝照片8"><div class="caption"><strong>06 限定回忆</strong><div>每张图都在帮喜欢加深一点。</div></div></article>
+        <article class="photo-card wide"><img src="./9.jpg" alt="丰丰小宝照片9"><div class="caption"><strong>07 今日份珍藏</strong><div>打开相册就会停在这里一会儿。</div></div></article>
+        <article class="photo-card"><img src="./10.jpg" alt="丰丰小宝照片10"><div class="caption"><strong>08 心动续篇</strong><div>继续把这份偏爱写完整。</div></div></article>
+        <article class="photo-card tall"><img src="./11.jpg" alt="丰丰小宝照片11"><div class="caption"><strong>09 镜头偏爱</strong><div>镜头会自然记住的人。</div></div></article>
+        <article class="photo-card"><img src="./12.jpg" alt="丰丰小宝照片12"><div class="caption"><strong>10 最后一张也舍不得划走</strong><div>看到最后一张也还想再翻回第一张。</div></div></article>
+      </div>
+    </section>
+
+    <section class="stack">
+      <article class="card music-card reveal delay-2" id="music">
+        <h3>应援 BGM</h3>
+        <p>点一下就能播放页面内置的欢快纯音乐，这是专门给这个应援站生成的版本。</p>
+        <audio id="supportAudio" src="support-theme.wav" loop preload="auto"></audio>
+        <div class="music-row">
+          <button class="music-toggle" id="musicToggle" type="button">播放应援 BGM</button>
+          <span class="chip" id="musicStatus">当前状态：未播放</span>
+        </div>
+      </article>
+
+      <article class="card panel reveal delay-3">
+        <h3>相册备注</h3>
+      </article>
+    </section>
+
+    <section class="card messages reveal" id="messages">
+      <h3>粉丝留言区</h3>
+      <p>想说的话可以直接留在这里，发布后会立刻显示在页面里。</p>
+      <div class="messages-wrap" id="messageList">
+        <article class="message-card"><strong>头号偏爱选手</strong><div>丰丰小宝请继续开开心心，我们会一直认真喜欢你。</div></article>
+        <article class="message-card"><strong>相册守护员</strong><div>这组图已经足够好看，但还是会想继续收藏更多瞬间。</div></article>
+        <article class="message-card"><strong>今日心动记录员</strong><div>每翻一张照片，就会更确信你值得被认真偏爱。</div></article>
+      </div>
+      <form class="message-form" id="messageForm">
+        <input id="nickname" name="nickname" type="text" maxlength="20" placeholder="你的昵称">
+        <textarea id="content" name="content" maxlength="120" placeholder="写下你想给丰丰小宝的应援留言"></textarea>
+        <button class="button primary" type="submit">发布留言</button>
+      </form>
+    </section>
+
+    <div class="footer">丰丰小宝应援网站 · 真实照片已接入 · 今天也继续认真偏爱</div>
+  </main>
+
+  <script>
+    const musicToggle = document.getElementById('musicToggle');
+    const musicStatus = document.getElementById('musicStatus');
+    const supportAudio = document.getElementById('supportAudio');
+    const messageForm = document.getElementById('messageForm');
+    const messageList = document.getElementById('messageList');
+    let isPlaying = false;
+
+    musicToggle.addEventListener('click', async () => {
+      try {
+        if (!isPlaying) {
+          supportAudio.currentTime = 0;
+          await supportAudio.play();
+          isPlaying = true;
+          musicToggle.textContent = '暂停应援 BGM';
+          musicStatus.textContent = '当前状态：播放中';
+        } else {
+          supportAudio.pause();
+          isPlaying = false;
+          musicToggle.textContent = '播放应援 BGM';
+          musicStatus.textContent = '当前状态：未播放';
+        }
+      } catch (error) {
+        musicStatus.textContent = '当前状态：浏览器阻止了播放';
+      }
+    });
+
+    supportAudio.addEventListener('ended', () => {
+      isPlaying = false;
+      musicToggle.textContent = '播放应援 BGM';
+      musicStatus.textContent = '当前状态：未播放';
+    });
+
+    messageForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const nickname = document.getElementById('nickname').value.trim() || '匿名应援人';
+      const content = document.getElementById('content').value.trim();
+
+      if (!content) {
+        musicStatus.textContent = '当前状态：请先写下留言内容';
+        return;
+      }
+
+      const card = document.createElement('article');
+      card.className = 'message-card';
+      card.innerHTML = '<strong></strong><div></div>';
+      card.querySelector('strong').textContent = nickname;
+      card.querySelector('div').textContent = content;
+      messageList.prepend(card);
+      messageForm.reset();
+    });
+  </script>
+</body>
+</html>
+
+
+
